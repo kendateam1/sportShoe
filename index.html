@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AeroPulse X1 | حذاء رياضي تفاعلي</title>
+  <title>H.Z.Sport | حذاء رياضي تفاعلي</title>
   <style>
     :root{
-      --bg:#050a12;
-      --bg2:#071322;
-      --card:rgba(255,255,255,.08);
-      --card2:rgba(255,255,255,.13);
-      --text:#ecf7ff;
-      --muted:#9fb1c9;
-      --red:#ff3348;
-      --red2:#ff6b43;
-      --cyan:#74d7ff;
-      --blue:#111d35;
-      --glow:0 0 34px rgba(255,51,72,.46),0 0 70px rgba(116,215,255,.18);
-      --radius:26px;
-      --max:1180px;
+      --bg:#02060c;
+      --bg2:#0a192f;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.12);
+      --text:#f0f7ff;
+      --muted:#8892b0;
+      --red:#ff003c;
+      --red-glow:rgba(255,0,60,0.5);
+      --cyan:#00f2ff;
+      --cyan-glow:rgba(0,242,255,0.4);
+      --accent:linear-gradient(135deg, #ff003c, #ff6b00);
+      --glow:0 0 40px var(--red-glow), 0 0 80px var(--cyan-glow);
+      --radius:30px;
+      --max:1200px;
+      --transition: cubic-bezier(0.4, 0, 0.2, 1);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
@@ -41,6 +43,12 @@
       pointer-events:none; z-index:-2;
     }
     #particles{position:fixed; inset:0; z-index:-1; opacity:.85; pointer-events:none}
+    #scrollProgress{
+      position:fixed; top:0; right:0; height:4px;
+      background: var(--accent);
+      z-index:100; width:0%; transition: width 0.1s linear;
+      box-shadow: 0 0 15px var(--red-glow);
+    }
     a{color:inherit;text-decoration:none}
     img{max-width:100%;display:block}
     .container{width:min(var(--max),calc(100% - 34px)); margin:auto}
@@ -60,10 +68,11 @@
     .nav{
       width:min(var(--max),calc(100% - 24px)); margin:auto;
       display:flex; align-items:center; justify-content:space-between; gap:16px;
-      padding:12px 14px;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(3,8,15,.58); backdrop-filter:blur(18px);
-      border-radius:999px; box-shadow:0 14px 48px rgba(0,0,0,.26);
+      padding:10px 20px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:rgba(2, 6, 12, 0.7); backdrop-filter:blur(20px) saturate(180%);
+      border-radius:999px; box-shadow:0 20px 50px rgba(0,0,0,0.4);
+      transition: var(--transition);
     }
     .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
     .brand-mark{
@@ -77,11 +86,13 @@
     nav a:hover, nav a.active{background:rgba(255,255,255,.1);color:white}
     .nav-cta,.btn{
       border:0; cursor:pointer; color:white; font-weight:800;
-      padding:12px 18px; border-radius:999px;
-      background:linear-gradient(135deg,var(--red),var(--red2));
-      box-shadow:0 10px 34px rgba(255,51,72,.34);
-      transition:transform .25s, box-shadow .25s, filter .25s;
+      padding:12px 24px; border-radius:999px;
+      background:var(--accent);
+      box-shadow:0 10px 30px var(--red-glow);
+      transition: all 0.3s var(--transition);
       position:relative; overflow:hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
     .nav-cta:hover,.btn:hover{transform:translateY(-2px); filter:saturate(1.2); box-shadow:0 16px 52px rgba(255,51,72,.46)}
     .btn.secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none}
@@ -100,14 +111,27 @@
     .pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,51,72,.78);animation:pulse 1.6s infinite}
     @keyframes pulse{70%{box-shadow:0 0 0 13px rgba(255,51,72,0)}100%{box-shadow:0 0 0 0 rgba(255,51,72,0)}}
     h1{font-size:clamp(44px,7vw,92px);line-height:.96;margin:20px 0 16px;letter-spacing:-2.5px}
-    .gradient-text{background:linear-gradient(92deg,#fff 0%,#9ee2ff 35%,var(--red) 75%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:250% auto;animation:shine 5s linear infinite}
-    @keyframes shine{to{background-position:250% center}}
+    .gradient-text{
+      background: linear-gradient(92deg, #fff 0%, var(--cyan) 35%, var(--red) 75%, #fff);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; background-size: 200% auto;
+      animation: shine 4s linear infinite;
+    }
+    @keyframes shine{to{background-position: 200% center}}
     .lead{font-size:clamp(17px,2vw,22px);color:var(--muted);line-height:1.85;max-width:610px;margin:0 0 25px}
     .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
     .mini{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px}
     .mini-card{
-      padding:14px 16px;border-radius:18px;min-width:135px;background:rgba(255,255,255,.07);
-      border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(12px)
+      padding:16px 20px;border-radius:20px;min-width:140px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(15px);
+      transition: var(--transition);
+    }
+    .mini-card:hover{
+      background:rgba(255,255,255,0.08);
+      transform: translateY(-5px);
+      border-color: var(--cyan);
     }
     .mini-card b{display:block;font-size:24px}.mini-card span{color:var(--muted);font-size:13px}
     .product-stage{
@@ -126,9 +150,11 @@
     .shoe-wrap.tilt{transition:transform .08s linear}
     @keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
     .hero-shoe{
-      width:100%; border-radius:32px; box-shadow:0 44px 110px rgba(0,0,0,.55), 0 0 90px rgba(255,51,72,.18);
-      transform:rotateY(-7deg) rotateX(3deg); border:1px solid rgba(255,255,255,.10);
-      clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%);
+      width:100%; border-radius:32px;
+      box-shadow:0 50px 120px rgba(0,0,0,0.6), 0 0 100px var(--red-glow);
+      transform:rotateY(-7deg) rotateX(3deg);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter: brightness(1.1);
     }
     .ring{
       position:absolute; left:8%; right:8%; bottom:-16px; height:34px; border-radius:50%;
@@ -136,9 +162,16 @@
     }
     @keyframes ringSpin{50%{border-color:rgba(255,51,72,.65); transform:rotateX(72deg) rotateZ(180deg)}}
     .tag{
-      position:absolute; padding:11px 13px; border-radius:16px; background:rgba(5,10,18,.68); backdrop-filter:blur(14px);
-      border:1px solid rgba(255,255,255,.16); box-shadow:0 18px 40px rgba(0,0,0,.32); font-size:14px;
+      position:absolute; padding:12px 16px; border-radius:20px;
+      background:rgba(2, 6, 12, 0.6); backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 15px 35px rgba(0,0,0,0.5); font-size:14px;
       animation:tagFloat 3s ease-in-out infinite;
+      transition: var(--transition);
+    }
+    .tag:hover{
+      background:rgba(255,255,255,0.1);
+      border-color: var(--cyan);
     }
     .tag b{color:#fff}.tag small{display:block;color:var(--muted);margin-top:2px}
     .tag.one{top:42px;right:8%;animation-delay:.3s}.tag.two{bottom:82px;left:3%;animation-delay:.9s}.tag.three{top:47%;left:-8px;animation-delay:1.4s}
@@ -152,9 +185,16 @@
       display:grid; grid-template-columns:.95fr 1.05fr; gap:24px; align-items:stretch;
     }
     .panel{
-      background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.045));
-      border:1px solid rgba(255,255,255,.13); border-radius:var(--radius); overflow:hidden; position:relative;
-      box-shadow:0 24px 80px rgba(0,0,0,.28);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius); overflow:hidden; position:relative;
+      box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+      transition: var(--transition);
+    }
+    .panel:hover{
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-5px);
     }
     .visual-panel{min-height:520px;display:grid;place-items:center;padding:18px}
     .visual-panel::before{content:"";position:absolute;inset:auto -20% -34% -20%;height:58%;background:radial-gradient(ellipse at center, rgba(255,51,72,.25), transparent 64%)}
@@ -171,10 +211,24 @@
     .meters{display:grid;gap:16px;margin-top:6px}.meter span{display:flex;justify-content:space-between;color:#cfdff2;font-size:14px;margin-bottom:8px}.bar{height:10px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--red));border-radius:inherit;transition:width 1.2s cubic-bezier(.2,.9,.2,1)}
     .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
     .feature-card{
-      padding:22px;border-radius:22px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden;min-height:188px;transition:.3s;
+      padding:26px;border-radius:24px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.1);
+      position:relative;overflow:hidden;min-height:200px;
+      transition: all 0.4s var(--transition);
     }
-    .feature-card::before{content:"";position:absolute;inset:-60% auto auto -30%;width:160px;height:160px;background:radial-gradient(circle,rgba(255,51,72,.3),transparent 65%);transition:.4s}
-    .feature-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.095);border-color:rgba(116,215,255,.3)}
+    .feature-card::before{
+      content:"";position:absolute;inset:-50% auto auto -20%;
+      width:180px;height:180px;
+      background:radial-gradient(circle, var(--red-glow), transparent 70%);
+      transition: 0.5s; opacity: 0.4;
+    }
+    .feature-card:hover{
+      transform:translateY(-10px);
+      background:rgba(255,255,255,0.08);
+      border-color: var(--cyan);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
     .feature-card:hover::before{transform:scale(1.5)}
     .icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,51,72,.95),rgba(116,215,255,.23));font-size:23px;box-shadow:0 12px 30px rgba(255,51,72,.2)}
     .feature-card h3{margin:18px 0 8px}.feature-card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
@@ -187,9 +241,12 @@
     .story h2{font-size:44px;margin:0 0 12px}.story p{color:var(--muted);line-height:1.9}.timeline{margin-top:24px;display:grid;gap:14px}.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px;border-radius:18px;background:rgba(255,255,255,.055)}.num{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--red),#731222);display:grid;place-items:center;font-weight:900}.step b{display:block;margin-bottom:4px}.step span{color:var(--muted);font-size:14px;line-height:1.6}
     .size-grid{display:flex;gap:10px;flex-wrap:wrap}.size{width:52px;height:48px;border-radius:15px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:white;font-weight:800;cursor:pointer;transition:.22s}.size:hover,.size.active{background:var(--red);border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 25px rgba(255,51,72,.25)}
     .cta{
-      padding:50px;border-radius:38px;text-align:center;overflow:hidden;border:1px solid rgba(255,255,255,.14);
-      background:radial-gradient(circle at 50% 0%,rgba(255,51,72,.32),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.045));
+      padding:80px 40px;border-radius:40px;text-align:center;overflow:hidden;
+      border:1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at 50% 0%, var(--red-glow), transparent 45%),
+                  linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
       position:relative;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.6);
     }
     .cta::before{content:"";position:absolute;inset:-2px;background:conic-gradient(from 180deg,transparent,var(--red),var(--cyan),transparent);opacity:.18;animation:spin 7s linear infinite;z-index:-1}@keyframes spin{to{transform:rotate(360deg)}}
     .cta h2{font-size:clamp(34px,5vw,64px);margin:0 0 14px}.cta p{color:var(--muted);font-size:18px;line-height:1.8;margin:0 auto 24px;max-width:720px}
@@ -207,10 +264,11 @@
   <canvas id="particles"></canvas>
   <div class="cursor-glow" id="cursorGlow"></div>
   <div class="noise"></div>
+  <div id="scrollProgress"></div>
 
   <header>
     <div class="nav">
-      <a class="brand" href="#top"><span class="brand-mark"></span><span>AeroPulse X1</span></a>
+      <a class="brand" href="#top"><span class="brand-mark"></span><span>H.Z.Sport</span></a>
       <nav>
         <a href="#product">المنتج</a>
         <a href="#features">الميزات</a>
@@ -241,7 +299,7 @@
         <div class="product-stage reveal">
           <div class="halo"></div>
           <div class="shoe-wrap tilt" id="tiltShoe">
-            <img class="hero-shoe" src="assets/shoe-studio.png" alt="حذاء رياضي AeroPulse X1" />
+            <img class="hero-shoe" id="heroImage" src="assets/shoe-studio.png" alt="حذاء رياضي H.Z.Sport" />
             <div class="ring"></div>
             <div class="tag one"><b>Grip+</b><small>تماسك ذكي مع الأرض</small></div>
             <div class="tag two"><b>Foam Rush</b><small>نعل خفيف ممتص للصدمات</small></div>
@@ -265,7 +323,7 @@
           <div class="panel info-panel reveal">
             <div>
               <div class="eyebrow"><span class="pulse-dot"></span> تصميم للأداء اليومي والجري</div>
-              <h2 style="font-size:42px;margin:18px 0 8px">AeroPulse X1</h2>
+              <h2 style="font-size:42px;margin:18px 0 8px">H.Z.Sport</h2>
               <p style="color:var(--muted);line-height:1.85;margin:0">سطح شبكي داكن مع لمسات حمراء متوهجة، قاعدة ناعمة، وشكل انسيابي يعطي إحساس السرعة حتى قبل أول خطوة.</p>
             </div>
             <div class="selector" id="imageOptions">
@@ -344,7 +402,7 @@
     </section>
   </main>
 
-  <div class="toast" id="toast">✅ تمت إضافة AeroPulse X1 إلى السلة التجريبية</div>
+  <div class="toast" id="toast">✅ تمت إضافة H.Z.Sport إلى السلة التجريبية</div>
 
   <script>
     const canvas = document.getElementById('particles');
@@ -361,7 +419,7 @@
         vy:(Math.random()-.5)*(burst?7:1.1),
         r:Math.random()*(burst?3.2:2)+.45,
         life: burst ? 90+Math.random()*70 : 9999,
-        hue: Math.random()>.55 ? '255,51,72' : '116,215,255'
+        hue: Math.random()>.55 ? '255,0,60' : '0,242,255'
       });
     }
     makeParticles();
@@ -373,10 +431,10 @@
         if(p.x<0||p.x>canvas.width) p.vx*=-1;
         if(p.y<0||p.y>canvas.height) p.vy*=-1;
         const d = Math.hypot(p.x-mouse.x,p.y-mouse.y);
-        if(d > 1 && d < 145){ p.x += (p.x-mouse.x)/d*1.1; p.y += (p.y-mouse.y)/d*1.1; }
+        if(d > 1 && d < 160){ p.x += (p.x-mouse.x)/d*1.2; p.y += (p.y-mouse.y)/d*1.2; }
         ctx.beginPath();
-        ctx.fillStyle = `rgba(${p.hue},${Math.min(.85, p.life/110)})`;
-        ctx.shadowColor = `rgba(${p.hue},.75)`; ctx.shadowBlur = 12;
+        ctx.fillStyle = `rgba(${p.hue},${Math.min(.9, p.life/100)})`;
+        ctx.shadowColor = `rgba(${p.hue},.8)`; ctx.shadowBlur = 15;
         ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
       });
       ctx.shadowBlur = 0;
@@ -387,14 +445,21 @@
 
     const glow = document.getElementById('cursorGlow');
     const tilt = document.getElementById('tiltShoe');
+    let ticking = false;
     addEventListener('mousemove', e=>{
       mouse.x=e.clientX; mouse.y=e.clientY;
-      glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px';
-      const rect = tilt.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - .5;
-      const y = (e.clientY - rect.top) / rect.height - .5;
-      tilt.style.transform = `rotateY(${x*13}deg) rotateX(${-y*10}deg)`;
-    });
+      if(!ticking){
+        requestAnimationFrame(()=>{
+          glow.style.left = mouse.x+'px'; glow.style.top = mouse.y+'px';
+          const rect = tilt.getBoundingClientRect();
+          const x = (mouse.x - rect.left) / rect.width - .5;
+          const y = (mouse.y - rect.top) / rect.height - .5;
+          tilt.style.transform = `rotateY(${x*13}deg) rotateX(${-y*10}deg)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, {passive: true});
     tilt.addEventListener('mouseleave',()=> tilt.style.transform='');
 
     const revealEls = document.querySelectorAll('.reveal');
@@ -425,9 +490,24 @@
       const opt = e.target.closest('.option'); if(!opt) return;
       document.querySelectorAll('.option').forEach(o=>o.classList.remove('active'));
       opt.classList.add('active');
-      const img = document.getElementById('productImage');
-      img.style.opacity = .18; img.style.transform='scale(.985)';
-      setTimeout(()=>{ img.src=opt.dataset.img; img.alt=opt.dataset.title; img.style.opacity=1; img.style.transform=''; makeParticles(25,true); },220);
+
+      const mainImg = document.getElementById('productImage');
+      const heroImg = document.getElementById('heroImage');
+
+      [mainImg, heroImg].forEach(img => {
+        img.style.opacity = .18;
+        img.style.transform='scale(.985)';
+      });
+
+      setTimeout(()=>{
+        [mainImg, heroImg].forEach(img => {
+          img.src = opt.dataset.img;
+          img.alt = opt.dataset.title;
+          img.style.opacity = 1;
+          img.style.transform = '';
+        });
+        makeParticles(25, true);
+      }, 220);
     });
 
     const slides=[...document.querySelectorAll('.slide')];
@@ -437,7 +517,7 @@
       current=i; slides.forEach((s,idx)=>s.classList.toggle('active',idx===i)); dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
     }
     dots.forEach((d,i)=>d.addEventListener('click',()=>goSlide(i)));
-    setInterval(()=>goSlide((current+1)%slides.length), 4800);
+    setInterval(()=>goSlide((current+1)%slides.length), 5000);
 
     document.getElementById('sizes').addEventListener('click', e=>{
       if(!e.target.classList.contains('size')) return;
@@ -457,11 +537,23 @@
 
     const navLinks=[...document.querySelectorAll('nav a')];
     const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+    let scrollTicking = false;
     addEventListener('scroll',()=>{
-      let idx=0;
-      sections.forEach((sec,i)=>{ if(sec && scrollY >= sec.offsetTop-180) idx=i; });
-      navLinks.forEach((a,i)=>a.classList.toggle('active',i===idx));
-    });
+      if(!scrollTicking){
+        requestAnimationFrame(()=>{
+          let idx=0;
+          sections.forEach((sec,i)=>{ if(sec && scrollY >= sec.offsetTop-180) idx=i; });
+          navLinks.forEach((a,i)=>a.classList.toggle('active',i===idx));
+
+          const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+          const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const scrolled = (winScroll / height) * 100;
+          document.getElementById("scrollProgress").style.width = scrolled + "%";
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, {passive: true});
   </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1132c252f828aaf',t:'MTc4MjM4MjEyMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
