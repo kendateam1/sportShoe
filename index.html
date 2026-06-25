@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroPulse X1 | حذاء رياضي تفاعلي</title>
+  <style>
+    :root{
+      --bg:#050a12;
+      --bg2:#071322;
+      --card:rgba(255,255,255,.08);
+      --card2:rgba(255,255,255,.13);
+      --text:#ecf7ff;
+      --muted:#9fb1c9;
+      --red:#ff3348;
+      --red2:#ff6b43;
+      --cyan:#74d7ff;
+      --blue:#111d35;
+      --glow:0 0 34px rgba(255,51,72,.46),0 0 70px rgba(116,215,255,.18);
+      --radius:26px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 16% 7%, rgba(255,51,72,.22), transparent 28%),
+        radial-gradient(circle at 82% 13%, rgba(116,215,255,.14), transparent 25%),
+        linear-gradient(140deg,#02050b 0%,#07111e 48%,#03070d 100%);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+      background-size:46px 46px;
+      mask-image:radial-gradient(circle at 50% 18%, #000 0, transparent 62%);
+      pointer-events:none; z-index:-2;
+    }
+    #particles{position:fixed; inset:0; z-index:-1; opacity:.85; pointer-events:none}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max),calc(100% - 34px)); margin:auto}
+    .noise{
+      position:fixed; inset:0; pointer-events:none; opacity:.09; z-index:20;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode:screen;
+    }
+    .cursor-glow{
+      position:fixed;width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,51,72,.22), rgba(116,215,255,.10) 38%, transparent 70%);
+      filter:blur(10px); transform:translate(-50%,-50%); pointer-events:none; z-index:0; opacity:.75;
+    }
+    header{
+      position:fixed; top:14px; left:0; right:0; z-index:50;
+    }
+    .nav{
+      width:min(var(--max),calc(100% - 24px)); margin:auto;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:12px 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(3,8,15,.58); backdrop-filter:blur(18px);
+      border-radius:999px; box-shadow:0 14px 48px rgba(0,0,0,.26);
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+    .brand-mark{
+      width:42px;height:42px;border-radius:15px; display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--red),#8d1020 60%,#121b2d);
+      box-shadow:var(--glow); position:relative; overflow:hidden;
+    }
+    .brand-mark::after{content:"";width:26px;height:10px;background:#fff;border-radius:10px;transform:rotate(-24deg);opacity:.85}
+    nav{display:flex;gap:8px;align-items:center}
+    nav a{padding:10px 14px;border-radius:999px;color:#cbd8e8;font-size:14px;transition:.25s}
+    nav a:hover, nav a.active{background:rgba(255,255,255,.1);color:white}
+    .nav-cta,.btn{
+      border:0; cursor:pointer; color:white; font-weight:800;
+      padding:12px 18px; border-radius:999px;
+      background:linear-gradient(135deg,var(--red),var(--red2));
+      box-shadow:0 10px 34px rgba(255,51,72,.34);
+      transition:transform .25s, box-shadow .25s, filter .25s;
+      position:relative; overflow:hidden;
+    }
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px); filter:saturate(1.2); box-shadow:0 16px 52px rgba(255,51,72,.46)}
+    .btn.secondary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+    .btn::before{
+      content:""; position:absolute; inset:-70% -30%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+      transform:translateX(120%) rotate(18deg); transition:.6s;
+    }
+    .btn:hover::before{transform:translateX(-120%) rotate(18deg)}
+    .hero{min-height:100vh; display:grid; align-items:center; padding:124px 0 70px; position:relative}
+    .hero-grid{display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:34px}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:9px; padding:8px 12px; border-radius:999px;
+      color:#d9f4ff; background:rgba(116,215,255,.09); border:1px solid rgba(116,215,255,.25);
+      font-weight:700; font-size:14px;
+    }
+    .pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,51,72,.78);animation:pulse 1.6s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 13px rgba(255,51,72,0)}100%{box-shadow:0 0 0 0 rgba(255,51,72,0)}}
+    h1{font-size:clamp(44px,7vw,92px);line-height:.96;margin:20px 0 16px;letter-spacing:-2.5px}
+    .gradient-text{background:linear-gradient(92deg,#fff 0%,#9ee2ff 35%,var(--red) 75%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:250% auto;animation:shine 5s linear infinite}
+    @keyframes shine{to{background-position:250% center}}
+    .lead{font-size:clamp(17px,2vw,22px);color:var(--muted);line-height:1.85;max-width:610px;margin:0 0 25px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .mini{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px}
+    .mini-card{
+      padding:14px 16px;border-radius:18px;min-width:135px;background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(12px)
+    }
+    .mini-card b{display:block;font-size:24px}.mini-card span{color:var(--muted);font-size:13px}
+    .product-stage{
+      position:relative; min-height:565px; display:grid; place-items:center; perspective:1100px;
+    }
+    .halo{
+      position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,255,.18),rgba(116,215,255,.08) 36%,rgba(255,51,72,.08) 55%,transparent 70%);
+      filter:blur(12px); animation:breath 4s ease-in-out infinite;
+    }
+    @keyframes breath{50%{transform:scale(1.08);opacity:.7}}
+    .shoe-wrap{
+      position:relative; width:min(720px,100%); transform-style:preserve-3d;
+      animation:float 5s ease-in-out infinite;
+    }
+    .shoe-wrap.tilt{transition:transform .08s linear}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+    .hero-shoe{
+      width:100%; border-radius:32px; box-shadow:0 44px 110px rgba(0,0,0,.55), 0 0 90px rgba(255,51,72,.18);
+      transform:rotateY(-7deg) rotateX(3deg); border:1px solid rgba(255,255,255,.10);
+      clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%);
+    }
+    .ring{
+      position:absolute; left:8%; right:8%; bottom:-16px; height:34px; border-radius:50%;
+      border:2px solid rgba(116,215,255,.45); filter:drop-shadow(0 0 18px rgba(116,215,255,.5)); transform:rotateX(72deg); animation:ringSpin 7s linear infinite;
+    }
+    @keyframes ringSpin{50%{border-color:rgba(255,51,72,.65); transform:rotateX(72deg) rotateZ(180deg)}}
+    .tag{
+      position:absolute; padding:11px 13px; border-radius:16px; background:rgba(5,10,18,.68); backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.16); box-shadow:0 18px 40px rgba(0,0,0,.32); font-size:14px;
+      animation:tagFloat 3s ease-in-out infinite;
+    }
+    .tag b{color:#fff}.tag small{display:block;color:var(--muted);margin-top:2px}
+    .tag.one{top:42px;right:8%;animation-delay:.3s}.tag.two{bottom:82px;left:3%;animation-delay:.9s}.tag.three{top:47%;left:-8px;animation-delay:1.4s}
+    @keyframes tagFloat{50%{translate:0 -10px}}
+    .scroll-indicator{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:grid;place-items:center;color:var(--muted);font-size:12px;gap:8px}
+    .mouse{width:25px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:999px;position:relative}.mouse::after{content:"";width:5px;height:5px;background:var(--red);border-radius:50%;position:absolute;top:8px;left:50%;transform:translateX(-50%);animation:wheel 1.5s infinite}@keyframes wheel{to{top:24px;opacity:0}}
+    section{padding:88px 0;position:relative}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .section-head h2{font-size:clamp(32px,4.2vw,58px);margin:0;line-height:1.05}.section-head p{color:var(--muted);line-height:1.8;margin:0;max-width:510px}
+    .showcase{
+      display:grid; grid-template-columns:.95fr 1.05fr; gap:24px; align-items:stretch;
+    }
+    .panel{
+      background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.045));
+      border:1px solid rgba(255,255,255,.13); border-radius:var(--radius); overflow:hidden; position:relative;
+      box-shadow:0 24px 80px rgba(0,0,0,.28);
+    }
+    .visual-panel{min-height:520px;display:grid;place-items:center;padding:18px}
+    .visual-panel::before{content:"";position:absolute;inset:auto -20% -34% -20%;height:58%;background:radial-gradient(ellipse at center, rgba(255,51,72,.25), transparent 64%)}
+    .visual-panel img{border-radius:22px;min-height:430px;object-fit:cover;width:100%;transition:transform .45s, filter .45s;box-shadow:0 30px 70px rgba(0,0,0,.42)}
+    .visual-panel:hover img{transform:scale(1.03) rotate(-.7deg);filter:saturate(1.15)}
+    .info-panel{padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:25px}
+    .price{font-size:46px;font-weight:950;color:#fff}.price span{font-size:16px;color:var(--muted);font-weight:500}
+    .selector{display:grid;gap:12px}
+    .option{
+      display:flex;gap:13px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:.25s;
+    }
+    .option:hover,.option.active{background:rgba(255,51,72,.13);border-color:rgba(255,51,72,.55);transform:translateX(-4px)}
+    .thumb{width:78px;height:54px;border-radius:13px;object-fit:cover}.option b{display:block}.option small{color:var(--muted)}
+    .meters{display:grid;gap:16px;margin-top:6px}.meter span{display:flex;justify-content:space-between;color:#cfdff2;font-size:14px;margin-bottom:8px}.bar{height:10px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--red));border-radius:inherit;transition:width 1.2s cubic-bezier(.2,.9,.2,1)}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .feature-card{
+      padding:22px;border-radius:22px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden;min-height:188px;transition:.3s;
+    }
+    .feature-card::before{content:"";position:absolute;inset:-60% auto auto -30%;width:160px;height:160px;background:radial-gradient(circle,rgba(255,51,72,.3),transparent 65%);transition:.4s}
+    .feature-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.095);border-color:rgba(116,215,255,.3)}
+    .feature-card:hover::before{transform:scale(1.5)}
+    .icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,51,72,.95),rgba(116,215,255,.23));font-size:23px;box-shadow:0 12px 30px rgba(255,51,72,.2)}
+    .feature-card h3{margin:18px 0 8px}.feature-card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+    .motion-zone{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+    .cinema{height:570px;border-radius:34px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.13);box-shadow:0 28px 90px rgba(0,0,0,.4)}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s, transform 1s}.slide.active{opacity:1;transform:scale(1)}.slide img{width:100%;height:100%;object-fit:cover}.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,12,.75),transparent 60%),linear-gradient(0deg,rgba(3,6,12,.72),transparent 50%)}
+    .slide-caption{position:absolute;right:30px;bottom:28px;z-index:2;max-width:420px}.slide-caption h3{font-size:36px;margin:0 0 8px}.slide-caption p{color:#c6d3e5;line-height:1.7;margin:0}
+    .controls{display:flex;gap:10px;margin-top:16px}.dot{width:46px;height:8px;border-radius:999px;background:rgba(255,255,255,.18);border:0;cursor:pointer;transition:.25s}.dot.active{background:var(--red);box-shadow:0 0 24px rgba(255,51,72,.65);width:72px}
+    .story{padding:30px;border-radius:34px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.12)}
+    .story h2{font-size:44px;margin:0 0 12px}.story p{color:var(--muted);line-height:1.9}.timeline{margin-top:24px;display:grid;gap:14px}.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px;border-radius:18px;background:rgba(255,255,255,.055)}.num{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--red),#731222);display:grid;place-items:center;font-weight:900}.step b{display:block;margin-bottom:4px}.step span{color:var(--muted);font-size:14px;line-height:1.6}
+    .size-grid{display:flex;gap:10px;flex-wrap:wrap}.size{width:52px;height:48px;border-radius:15px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:white;font-weight:800;cursor:pointer;transition:.22s}.size:hover,.size.active{background:var(--red);border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 25px rgba(255,51,72,.25)}
+    .cta{
+      padding:50px;border-radius:38px;text-align:center;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+      background:radial-gradient(circle at 50% 0%,rgba(255,51,72,.32),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.045));
+      position:relative;
+    }
+    .cta::before{content:"";position:absolute;inset:-2px;background:conic-gradient(from 180deg,transparent,var(--red),var(--cyan),transparent);opacity:.18;animation:spin 7s linear infinite;z-index:-1}@keyframes spin{to{transform:rotate(360deg)}}
+    .cta h2{font-size:clamp(34px,5vw,64px);margin:0 0 14px}.cta p{color:var(--muted);font-size:18px;line-height:1.8;margin:0 auto 24px;max-width:720px}
+    .toast{position:fixed;left:20px;bottom:20px;z-index:100;padding:15px 18px;border-radius:18px;background:rgba(7,14,25,.9);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 60px rgba(0,0,0,.4);transform:translateY(110px);opacity:0;transition:.35s}.toast.show{transform:translateY(0);opacity:1}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease, transform .75s ease}.reveal.show{opacity:1;transform:none}
+    @media (max-width: 930px){
+      nav{display:none}.hero-grid,.showcase,.motion-zone{grid-template-columns:1fr}.hero{padding-top:112px}.product-stage{min-height:430px}.tag.three{left:5px}.features{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.cinema{height:430px}
+    }
+    @media (max-width: 560px){
+      .nav-cta{display:none}h1{letter-spacing:-1px}.features{grid-template-columns:1fr}.mini-card{flex:1}.visual-panel{min-height:360px}.visual-panel img{min-height:310px}.info-panel,.story,.cta{padding:22px}.price{font-size:34px}.slide-caption h3{font-size:28px}.tag{display:none}.cursor-glow{display:none}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top"><span class="brand-mark"></span><span>AeroPulse X1</span></a>
+      <nav>
+        <a href="#product">المنتج</a>
+        <a href="#features">الميزات</a>
+        <a href="#motion">الحركة</a>
+        <a href="#buy">اطلب الآن</a>
+      </nav>
+      <a class="nav-cta" href="#buy">جرّبه الآن</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="pulse-dot"></span> إصدار السرعة الليلية 2026</div>
+          <h1>اندفع بخفة. <span class="gradient-text">اترك أثرًا</span> لا يُنسى.</h1>
+          <p class="lead">موقع تفاعلي لمنتج حذاء رياضي بتجربة بصرية نابضة: إضاءة سينمائية، حركة ثلاثية الإحساس، مؤثرات جسيمات، ومعاينة ديناميكية لكل وضعية.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#product">استكشف التصميم</a>
+            <button class="btn secondary" id="playPulse">تشغيل النبض</button>
+          </div>
+          <div class="mini">
+            <div class="mini-card"><b class="counter" data-target="38">0</b><span>% ارتداد طاقة</span></div>
+            <div class="mini-card"><b class="counter" data-target="212">0</b><span>غرام وزن تقريبي</span></div>
+            <div class="mini-card"><b class="counter" data-target="360">0</b><span>درجة ثبات</span></div>
+          </div>
+        </div>
+        <div class="product-stage reveal">
+          <div class="halo"></div>
+          <div class="shoe-wrap tilt" id="tiltShoe">
+            <img class="hero-shoe" src="assets/shoe-studio.png" alt="حذاء رياضي AeroPulse X1" />
+            <div class="ring"></div>
+            <div class="tag one"><b>Grip+</b><small>تماسك ذكي مع الأرض</small></div>
+            <div class="tag two"><b>Foam Rush</b><small>نعل خفيف ممتص للصدمات</small></div>
+            <div class="tag three"><b>Night Red</b><small>هوية لونية هجومية</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator"><div class="mouse"></div><span>مرّر للأسفل</span></div>
+    </section>
+
+    <section id="product">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>معاينة ديناميكية للمنتج</h2>
+          <p>بدّل بين اللقطات لتشاهد الحذاء في منصة عرض، مشهد سرعة، أو لحظة انطلاق مليئة بالطاقة.</p>
+        </div>
+        <div class="showcase">
+          <div class="panel visual-panel reveal">
+            <img id="productImage" src="assets/shoe-studio.png" alt="معاينة المنتج" />
+          </div>
+          <div class="panel info-panel reveal">
+            <div>
+              <div class="eyebrow"><span class="pulse-dot"></span> تصميم للأداء اليومي والجري</div>
+              <h2 style="font-size:42px;margin:18px 0 8px">AeroPulse X1</h2>
+              <p style="color:var(--muted);line-height:1.85;margin:0">سطح شبكي داكن مع لمسات حمراء متوهجة، قاعدة ناعمة، وشكل انسيابي يعطي إحساس السرعة حتى قبل أول خطوة.</p>
+            </div>
+            <div class="selector" id="imageOptions">
+              <div class="option active" data-img="assets/shoe-studio.png" data-title="وضع منصة العرض">
+                <img class="thumb" src="assets/shoe-studio.png" alt="" /><div><b>منصة العرض</b><small>إضاءة هادئة وتفاصيل واضحة</small></div>
+              </div>
+              <div class="option" data-img="assets/shoe-speed.png" data-title="وضع السرعة">
+                <img class="thumb" src="assets/shoe-speed.png" alt="" /><div><b>مشهد السرعة</b><small>خطوط ضوئية وحركة أمامية</small></div>
+              </div>
+              <div class="option" data-img="assets/shoe-action.png" data-title="وضع الانطلاق">
+                <img class="thumb" src="assets/shoe-action.png" alt="" /><div><b>لحظة الانطلاق</b><small>رذاذ وطاقة واندفاع</small></div>
+              </div>
+            </div>
+            <div>
+              <div class="price">129$ <span>سعر إطلاق افتراضي</span></div>
+              <div class="meters">
+                <div class="meter"><span><b>الارتداد</b><em>92%</em></span><div class="bar"><i data-width="92%"></i></div></div>
+                <div class="meter"><span><b>الثبات</b><em>88%</em></span><div class="bar"><i data-width="88%"></i></div></div>
+                <div class="meter"><span><b>التهوية</b><em>81%</em></span><div class="bar"><i data-width="81%"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>عناصر بصرية حيوية وميزات بارزة</h2>
+          <p>بطاقات تفاعلية تتحرك عند المرور، ألوان متوهجة، وخلفية جسيمات تضيف إحساسًا رياضيًا سريعًا.</p>
+        </div>
+        <div class="features">
+          <article class="feature-card reveal"><div class="icon">⚡</div><h3>استجابة فورية</h3><p>نعل مرن يعيد الطاقة مع كل خطوة لجري أكثر سلاسة.</p></article>
+          <article class="feature-card reveal"><div class="icon">🛡️</div><h3>ثبات جانبي</h3><p>هيكل يحتضن القدم عند الانعطاف والحركة السريعة.</p></article>
+          <article class="feature-card reveal"><div class="icon">🌬️</div><h3>تهوية ذكية</h3><p>نسيج شبكي يساعد على تدفق الهواء وتقليل الحرارة.</p></article>
+          <article class="feature-card reveal"><div class="icon">🌙</div><h3>تصميم ليلي</h3><p>تباين أزرق داكن وأحمر ناري يلفت النظر في كل مشهد.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="motion">
+      <div class="container motion-zone">
+        <div class="cinema reveal">
+          <div class="slide active"><img src="assets/shoe-studio.png" alt=""><div class="slide-caption"><h3>عرض سينمائي</h3><p>منصة مضاءة تبرز خطوط الحذاء وشكله الانسيابي.</p></div></div>
+          <div class="slide"><img src="assets/shoe-speed.png" alt=""><div class="slide-caption"><h3>سرعة خاطفة</h3><p>خلفية ضوئية تشبه مضمارًا مستقبليًا مليئًا بالحركة.</p></div></div>
+          <div class="slide"><img src="assets/shoe-action.png" alt=""><div class="slide-caption"><h3>قفزة طاقة</h3><p>رذاذ وشرارات ضوء ليظهر الحذاء أثناء الاندفاع.</p></div></div>
+        </div>
+        <div class="story reveal">
+          <div class="eyebrow"><span class="pulse-dot"></span> تجربة تفاعلية</div>
+          <h2>كل تمريرة تكشف طبقة جديدة.</h2>
+          <p>تم بناء الصفحة بدون مكتبات خارجية لتعمل مباشرة من الملف: أنيميشن CSS، تفاعل JavaScript، مؤشرات أداء، وتأثير إمالة للمنتج مع حركة الماوس.</p>
+          <div class="controls" id="dots"><button class="dot active" aria-label="لقطة 1"></button><button class="dot" aria-label="لقطة 2"></button><button class="dot" aria-label="لقطة 3"></button></div>
+          <div class="timeline">
+            <div class="step"><div class="num">1</div><div><b>اختيار المقاس</b><span>حدد مقاسك من القائمة التفاعلية في الأسفل.</span></div></div>
+            <div class="step"><div class="num">2</div><div><b>معاينة الوضعية</b><span>بدّل المشاهد لتحديد الصورة المناسبة للحملة.</span></div></div>
+            <div class="step"><div class="num">3</div><div><b>إضافة للسلة</b><span>زر الطلب يعطي رسالة فورية لمحاكاة تجربة متجر حقيقية.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buy">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="eyebrow" style="margin-bottom:16px"><span class="pulse-dot"></span> جاهز للانطلاق؟</div>
+          <h2>اختر مقاسك وابدأ الرحلة</h2>
+          <p>واجهة تصلح كصفحة هبوط لمنتج رياضي، إعلان تفاعلي، أو نموذج أولي لمتجر أحذية حديث.</p>
+          <div class="size-grid" id="sizes" style="justify-content:center;margin-bottom:24px">
+            <button class="size">40</button><button class="size active">41</button><button class="size">42</button><button class="size">43</button><button class="size">44</button><button class="size">45</button>
+          </div>
+          <button class="btn" id="addCart">أضف إلى السلة</button>
+          <button class="btn secondary" id="sparkBtn" style="margin-inline-start:10px">أطلق الشرارات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">✅ تمت إضافة AeroPulse X1 إلى السلة التجريبية</div>
+
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = {x: innerWidth/2, y: innerHeight/2};
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+    function makeParticles(count=90, burst=false){
+      for(let i=0;i<count;i++) particles.push({
+        x: burst ? mouse.x : Math.random()*canvas.width,
+        y: burst ? mouse.y : Math.random()*canvas.height,
+        vx:(Math.random()-.5)*(burst?7:1.1),
+        vy:(Math.random()-.5)*(burst?7:1.1),
+        r:Math.random()*(burst?3.2:2)+.45,
+        life: burst ? 90+Math.random()*70 : 9999,
+        hue: Math.random()>.55 ? '255,51,72' : '116,215,255'
+      });
+    }
+    makeParticles();
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p=>{
+        p.x += p.vx; p.y += p.vy; p.life--;
+        if(p.x<0||p.x>canvas.width) p.vx*=-1;
+        if(p.y<0||p.y>canvas.height) p.vy*=-1;
+        const d = Math.hypot(p.x-mouse.x,p.y-mouse.y);
+        if(d > 1 && d < 145){ p.x += (p.x-mouse.x)/d*1.1; p.y += (p.y-mouse.y)/d*1.1; }
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${p.hue},${Math.min(.85, p.life/110)})`;
+        ctx.shadowColor = `rgba(${p.hue},.75)`; ctx.shadowBlur = 12;
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+      if(particles.length < 80) makeParticles(8);
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    const glow = document.getElementById('cursorGlow');
+    const tilt = document.getElementById('tiltShoe');
+    addEventListener('mousemove', e=>{
+      mouse.x=e.clientX; mouse.y=e.clientY;
+      glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px';
+      const rect = tilt.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - .5;
+      const y = (e.clientY - rect.top) / rect.height - .5;
+      tilt.style.transform = `rotateY(${x*13}deg) rotateX(${-y*10}deg)`;
+    });
+    tilt.addEventListener('mouseleave',()=> tilt.style.transform='');
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          entry.target.querySelectorAll?.('.bar i').forEach(i=> i.style.width = i.dataset.width);
+        }
+      });
+    },{threshold:.16});
+    revealEls.forEach(el=>io.observe(el));
+    document.querySelectorAll('.bar i').forEach(i=> setTimeout(()=> i.style.width=i.dataset.width, 800));
+
+    const counters = document.querySelectorAll('.counter');
+    let counted=false;
+    function animateCounters(){
+      if(counted) return; counted=true;
+      counters.forEach(el=>{
+        const target=+el.dataset.target; let n=0;
+        const step=Math.max(1, Math.ceil(target/55));
+        const timer=setInterval(()=>{ n+=step; if(n>=target){n=target; clearInterval(timer)}; el.textContent=n; },22);
+      });
+    }
+    setTimeout(animateCounters, 450);
+
+    document.getElementById('imageOptions').addEventListener('click', e=>{
+      const opt = e.target.closest('.option'); if(!opt) return;
+      document.querySelectorAll('.option').forEach(o=>o.classList.remove('active'));
+      opt.classList.add('active');
+      const img = document.getElementById('productImage');
+      img.style.opacity = .18; img.style.transform='scale(.985)';
+      setTimeout(()=>{ img.src=opt.dataset.img; img.alt=opt.dataset.title; img.style.opacity=1; img.style.transform=''; makeParticles(25,true); },220);
+    });
+
+    const slides=[...document.querySelectorAll('.slide')];
+    const dots=[...document.querySelectorAll('.dot')];
+    let current=0;
+    function goSlide(i){
+      current=i; slides.forEach((s,idx)=>s.classList.toggle('active',idx===i)); dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));
+    }
+    dots.forEach((d,i)=>d.addEventListener('click',()=>goSlide(i)));
+    setInterval(()=>goSlide((current+1)%slides.length), 4800);
+
+    document.getElementById('sizes').addEventListener('click', e=>{
+      if(!e.target.classList.contains('size')) return;
+      document.querySelectorAll('.size').forEach(s=>s.classList.remove('active'));
+      e.target.classList.add('active'); makeParticles(15,true);
+    });
+    const toast=document.getElementById('toast');
+    document.getElementById('addCart').addEventListener('click',()=>{
+      toast.classList.add('show'); makeParticles(80,true);
+      setTimeout(()=>toast.classList.remove('show'),2800);
+    });
+    document.getElementById('sparkBtn').addEventListener('click',()=>makeParticles(140,true));
+    document.getElementById('playPulse').addEventListener('click',()=>{
+      document.body.animate([{filter:'saturate(1)'},{filter:'saturate(1.6) contrast(1.08)'},{filter:'saturate(1)'}],{duration:850,easing:'ease'});
+      makeParticles(160,true);
+    });
+
+    const navLinks=[...document.querySelectorAll('nav a')];
+    const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+    addEventListener('scroll',()=>{
+      let idx=0;
+      sections.forEach((sec,i)=>{ if(sec && scrollY >= sec.offsetTop-180) idx=i; });
+      navLinks.forEach((a,i)=>a.classList.toggle('active',i===idx));
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1132c252f828aaf',t:'MTc4MjM4MjEyMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
